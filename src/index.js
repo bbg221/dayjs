@@ -129,6 +129,16 @@ class Dayjs {
     return this.endOf(units) < dayjs(that)
   }
 
+  // Add: isSameOrAfter - check if date is same as or after another
+  isSameOrAfter(that, units) {
+    return this.isSame(that, units) || this.isAfter(that, units)
+  }
+
+  // Add: isSameOrBefore - check if date is same as or before another
+  isSameOrBefore(that, units) {
+    return this.isSame(that, units) || this.isBefore(that, units)
+  }
+
   $g(input, get, set) {
     if (Utils.u(input)) return this[get]
     return this.set(set, input)
